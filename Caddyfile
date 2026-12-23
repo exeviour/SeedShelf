@@ -1,0 +1,9 @@
+# Replace example.com with your domain (its DNS A record must point at this server).
+# Caddy obtains and renews the HTTPS certificate automatically.
+example.com {
+	encode gzip
+	request_body {
+		max_size 6MB
+	}
+	reverse_proxy 127.0.0.1:8000
+}

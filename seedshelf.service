@@ -1,0 +1,26 @@
+# Install: copy to /etc/systemd/system/seedshelf.service, then
+#   sudo systemctl daemon-reload && sudo systemctl enable --now seedshelf
+[Unit]
+Description=SeedShelf torrent index
+After=network.target
+
+[Service]
+User=seedshelf
+WorkingDirectory=/opt/seedshelf
+ExecStart=/usr/bin/python3 /opt/seedshelf/app.py
+Restart=on-failure
+Environment=HOST=127.0.0.1
+Environment=PORT=8000
+Environment=SECURE_COOKIES=1
+Environment=TRUST_PROXY=1
+# EDIT THESE THREE:
+Environment=ADMIN_USERS=yourname
+Environment=CONTACT_EMAIL=you@example.com
+#Environment=LEGAL_JURISDICTION=Zimbabwe
+NoNewPrivileges=true
+ProtectSystem=full
+PrivateTmp=true
+ReadWritePaths=/opt/seedshelf
+
+[Install]
+WantedBy=multi-user.target
